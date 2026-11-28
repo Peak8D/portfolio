@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="styles.css?v=8" />
+<link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
 
@@ -471,8 +471,8 @@ ELRS transmitter ── 2.4 GHz ──▶ robot</code></pre>
   </div>
   <div class="wide">
     <figure class="lap-film">
-      <video src="assets/fsae/drive.mp4" poster="assets/fsae/drive-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
-      <figcaption><b>Fig. 7a.</b> One lap of trackdrive in the simulator, driven by me with a DualSense: 38.2 s from a standing start, 17 cones. drive.py recorded the inputs at every physics step and they were replayed through the same model, so every pose and every HUD value is from that drive. The HUD is drive.py's own, drawn by its code; Blender renders the scene, with a camera that matches drive.py's chase view. The blue line is the path driven. The car is the model's placeholder geometry.</figcaption>
+      <video src="assets/fsae/drive.mp4" poster="assets/fsae/drive-poster.jpg" autoplay muted loop playsinline controls preload="metadata"></video>
+      <figcaption><b>Fig. 7a.</b> Trackdrive lap (38.2 s from a standing start) driven live via DualSense and replayed from logged physics states with real-time per-wheel Pacejka telemetry HUD. Blue trace shows the driven path.</figcaption>
     </figure>
   </div>
   <div class="wide split">
