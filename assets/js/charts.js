@@ -123,12 +123,12 @@ async function contourChart() {
 /* ------------------------------------------------------------------ */
 const RUNS = [
   { label: '85 ch, 1.25 × 1.5 mm', t: 1557, note: 'High local convection, insufficient total channel area around throat.' },
-  { label: '60 ch, 2 × 2 mm', t: 1030, note: '6.1 MPa inlet. 580 K wall-to-coolant drop vs. 98 K across wall — convection limited.' },
+  { label: '60 ch, 2 × 2 mm', t: 1030, note: '6.1 MPa inlet. 580 K wall-to-coolant drop vs. 98 K across wall (convection limited).' },
   { label: '6.5 MPa baseline', t: 868, note: 'Over solidus only within the last 10 mm upstream of the throat.' },
   { label: 'Throat-sized full length', t: 809, note: 'Under solidus, but 3.5 MPa jacket drop caused chamber-section boiling.' },
   { label: '228 ch, 6 in envelope', t: 764, note: 'Throat-optimized channel count with radiation; ~10 K boiling margin.' },
   { label: '+ 2% film cooling', t: 740, note: 'Coolant outlet temperature reduced to 484 K.' },
-  { label: '+ 5% film cooling', t: 592, note: '428 K coolant outlet at 3.3 MPa inlet — 263 K margin below solidus.' },
+  { label: '+ 5% film cooling', t: 592, note: '428 K coolant outlet at 3.3 MPa inlet (263 K margin below solidus).' },
   { label: '400 psi trade', t: 647.5, note: '69.85 mm throat, 14.60 kN thrust, 232.2 s sea-level Isp.' },
   { label: '500 psi trade', t: 666, note: '162.24 mm exit exceeded 6 in envelope; coolant outlet below chamber pressure.' },
   { label: '450 psi (final)', t: 662, note: 'Final design: 15.78 kN, 235.8 s Isp, 152.16 mm exit, 193 K thermal margin.', final: true },

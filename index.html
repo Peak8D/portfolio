@@ -34,8 +34,8 @@
       <div class="hero-kicker">Mechanical Engineering · UC Riverside, Class of 2029 · CSWA</div>
       <h1>Andres Ramirez</h1>
       <p class="lede">
-        I design the nozzle and regenerative cooling system for the Highlander Space Program's Clementine engine,
-        built the vehicle dynamics simulator for UCR FSAE Autonomous, and develop custom electromechanical hardware.
+        Propulsion, vehicle dynamics, and hardware. I design the Clementine rocket nozzle for Highlander Space Program,
+        built our FSAE Autonomous simulator, and build custom PCBs and combat robots.
       </p>
       <div class="hero-actions">
         <a class="btn" href="mailto:arami662@ucr.edu">arami662@ucr.edu</a>
@@ -86,7 +86,7 @@
     <div class="card-body">
       <span class="card-num">04</span>
       <h3>Stereo Camera Mount</h3>
-      <p>Elastomer isolation sized from simulated vehicle PSDs.</p>
+      <p>Mount sizing from simulated vehicle vibration.</p>
       <span class="status paper">Analysis &amp; CAD complete</span>
     </div>
   </a>
@@ -109,7 +109,7 @@
     <div class="proj-num">01</div>
     <div class="proj-title">
       <h2>RC-01: Gamepad-to-ExpressLRS bridge</h2>
-      <p>Controls robots with a PS5 or Xbox gamepad over a low-latency 2.4 GHz RC link instead of short-range Bluetooth.</p>
+      <p>Drives robots with a PS5 or Xbox gamepad over a 2.4 GHz ExpressLRS link instead of short-range Bluetooth.</p>
     </div>
     <table class="title-block">
       <tr><th>Role</th><td>Solo hardware &amp; firmware</td></tr>
@@ -127,10 +127,9 @@
   <div class="wide split">
     <div class="split-text">
       <p>
-        RC-01 pairs with a PS5 or Xbox controller over Bluetooth, applies configurable stick mixing across 16 channels,
-        and streams 400 kbaud CRSF to an ExpressLRS transmitter. An onboard 3.5 in display, rotary encoder, and three
-        buttons allow field edits to mix ratios, deadzone, expo, rates, and trim, while a USB JSON / MCP interface
-        exposes the same profiles for scripted tuning.
+        RC-01 pairs with a PS5 or Xbox controller over Bluetooth, mixes sticks into 16 channels, and streams 400 kbaud
+        CRSF to an ExpressLRS transmitter. A 3.5 in display, rotary encoder, and three buttons handle field edits
+        (mix, deadzone, expo, rates, trim), with a USB JSON/MCP interface for scripted tuning.
       </p>
 <pre><code>PS5 / Xbox gamepad
   │ Bluetooth
@@ -142,14 +141,13 @@ ESP32-WROVER-E    stick profiles → 16 channels
   ▼
 ELRS transmitter ── 2.4 GHz ──▶ robot</code></pre>
       <p>
-        Firmware is verified on an ESP32-WROVER-E bench rig alongside 15 host-side unit tests covering mixing math,
-        CRSF packet framing, output power-cap enforcement, and the JSON configuration API. For the Rev B four-layer
-        board, I paired KiCad ERC with a custom Python netlist checker (catching shorts, merged rails, and driver
-        contention) and hand-calculated the regulator loops and soft-power latch.
+        Firmware is verified on an ESP32-WROVER-E bench rig with 15 host-side unit tests covering mixing math, CRSF
+        framing, power-cap enforcement, and the JSON API. The Rev B four-layer board passed KiCad ERC, a custom Python
+        netlist checker for shorts and bus contention, and hand-calculated regulator and soft-power latch sizing.
       </p>
       <p>
-        Rev B upgrades the backlight to a constant-current driver, raises the BQ25895 input current limit from 1.37 A
-        to 1.97 A, and integrates a 103AT battery thermistor on J2 for reliable charge-fault protection.
+        Rev B upgrades the backlight to a constant-current driver, raises the BQ25895 input current limit to 1.97 A,
+        and integrates a 103AT battery thermistor for charge-fault protection.
       </p>
     </div>
     <figure class="split-fig">
@@ -173,7 +171,7 @@ ELRS transmitter ── 2.4 GHz ──▶ robot</code></pre>
     <div class="proj-num">02</div>
     <div class="proj-title">
       <h2>Clementine: Regeneratively cooled nozzle</h2>
-      <p>A 15.8 kN LOX/ethanol 6061-T6 aluminum chamber and bell nozzle sized to stay 193 K below solidus inside a 152.4 mm envelope.</p>
+      <p>15.8 kN LOX/ethanol engine in 6061-T6 aluminum, kept 193 K below solidus inside a 6 in envelope.</p>
     </div>
     <table class="title-block">
       <tr><th>Team</th><td>Highlander Space Program</td></tr>
@@ -191,10 +189,10 @@ ELRS transmitter ── 2.4 GHz ──▶ robot</code></pre>
 
   <div class="page">
     <p>
-      Designed the chamber, supersonic bell nozzle, and regenerative cooling jacket for the Highlander Space Program's
-      pressure-fed Clementine vehicle. Hard constraints were LOX/ethanol propellants, 6061-T6 aluminum construction
-      (855 K solidus), and a 6 in (152.4 mm) outer-diameter envelope. With ~3,180 K combustion gas, the design balances
-      chamber pressure and specific impulse against wall thermal margin and feed-system pressure drop.
+      Designed the chamber, bell nozzle, and regenerative cooling jacket for HSP's pressure-fed Clementine vehicle.
+      Constraints were LOX/ethanol propellants, 6061-T6 aluminum (855 K solidus), and a 6 in (152.4 mm) outer
+      envelope. With 3,180 K combustion gas, sizing traded chamber pressure and Isp against wall thermal margin and
+      feed pressure.
     </p>
 
     <table class="data">
@@ -321,9 +319,8 @@ ELRS transmitter ── 2.4 GHz ──▶ robot</code></pre>
           <div class="when">Thermal Resistance Split</div>
           <h4>Coolant-side convection was the bottleneck</h4>
           <p>
-            With 60 channels (2 × 2 mm at 6.1 MPa), throat temperature reached 1,030 K with a 580 K wall-to-coolant
-            drop versus only 98 K across the aluminum wall — showing heat rejection was convection-limited rather than
-            conduction-limited.
+            At 60 channels (2 × 2 mm, 6.1 MPa), the throat hit 1,030 K. The temperature drop from wall to coolant was
+            580 K versus 98 K through the aluminum, proving heat rejection was convection-limited.
           </p>
         </div>
 
@@ -366,8 +363,8 @@ ELRS transmitter ── 2.4 GHz ──▶ robot</code></pre>
             from RPA, avoiding the γ ≈ 1.09 artifact produced by raw equilibrium Cp tables.
           </p>
           <p>
-            Simulated inlet mass flow reached <b>6.50 kg/s</b> against RPA's 6.48 kg/s core flow — a discharge
-            coefficient of ~0.97 relative to 6.68 kg/s ideal frozen flow.
+            Simulated inlet mass flow reached <b>6.50 kg/s</b> against RPA's 6.48 kg/s core flow (Cd ≈ 0.97 relative to
+            6.68 kg/s ideal frozen flow).
           </p>
         </div>
       </div>
@@ -438,7 +435,7 @@ ELRS transmitter ── 2.4 GHz ──▶ robot</code></pre>
     <div class="callout">
       <h4>Modeling scope &amp; next validation steps</h4>
       <ul>
-        <li><b>Mesh-independence study:</b> Transition from the initial 45k-cell exploratory mesh to a quarter-symmetry domain (~800k cells) with explicit mass-flow and exit-Mach convergence goals (&lt;1–2% sensitivity).</li>
+        <li><b>Mesh-independence study:</b> Run a quarter-symmetry refinement study (~800k cells) with explicit mass-flow and exit-Mach convergence goals (&lt;1–2% sensitivity).</li>
         <li><b>Two-species plume &amp; centerline extraction:</b> Model exhaust mixing into ambient air and extract axial Mach and static-pressure profiles for direct RPA correlation.</li>
         <li><b>Subsystem integration:</b> Detail injector orifice sizing to match the budgeted pressure drop and evaluate ethanol-water dilution trade-offs for additional thermal margin.</li>
       </ul>
@@ -454,7 +451,7 @@ ELRS transmitter ── 2.4 GHz ──▶ robot</code></pre>
     <div class="proj-num">03</div>
     <div class="proj-title">
       <h2>FSAE vehicle simulator</h2>
-      <p>MuJoCo vehicle dynamics simulator enabling closed-loop autonomy testing ahead of track bring-up.</p>
+      <p>MuJoCo vehicle model for closed-loop autonomy testing ahead of track bring-up.</p>
     </div>
     <table class="title-block">
       <tr><th>Team</th><td>UCR FSAE Autonomous</td></tr>
@@ -518,7 +515,7 @@ for _ in range(1000):
     <div class="proj-num">04</div>
     <div class="proj-title">
       <h2>Isolation mount for the stereo camera</h2>
-      <p>Elastomer vibration isolation for the Luxonis OAK-D LR, sized from simulated vehicle PSDs.</p>
+      <p>Vibration spectrum analysis and isolation sizing for the Luxonis OAK-D LR.</p>
     </div>
     <table class="title-block">
       <tr><th>Team</th><td>UCR FSAE Autonomous</td></tr>
@@ -584,7 +581,7 @@ for _ in range(1000):
       </div>
       <div class="stage-group" data-t0="0.05" data-t1="0.28">
         <div class="stage-label"><i>2</i> of 5</div>
-        <h3>Positive-engagement weapon lock</h3>
+        <h3>Printed weapon lock</h3>
         <p>
           A printed safety bar locks the drum against the front rails during pit handling and arena loading, embossed
           with "REMOVE BEFORE FIGHT" and fitted with a top pull handle for quick removal.
@@ -612,7 +609,7 @@ for _ in range(1000):
         <div class="stage-label"><i>5</i> of 5</div>
         <h3>Serviceable drive &amp; fasteners</h3>
         <p>
-          Printed wheel hubs run triple O-ring treads for high grip and rapid pit swaps between matches. All structural
+          Printed wheel hubs run triple O-ring treads for high grip and quick swaps between matches. All structural
           fasteners thread into brass heat-set inserts to prevent pull-out under shock loads.
         </p>
       </div>
@@ -649,13 +646,13 @@ for _ in range(1000):
       <h4>Manufacturing Assistant</h4>
       <div class="dates">Jun – Sep 2026</div>
       <div class="org">Alloy Products Distribution, San Clemente, CA</div>
-      <p>Assembled pressure-rated gas fittings to spec and executed pressure and leak acceptance testing prior to shipment. Cross-trained in industrial finishing and introductory 5-axis CNC machining.</p>
+      <p>Assembled pressure-rated gas fittings to spec and ran pressure and leak acceptance tests before shipment. Cross-trained in industrial finishing and introductory 5-axis CNC machining.</p>
     </div>
     <div class="exp">
       <h4>Resident Advisor</h4>
       <div class="dates">Sep 2023 – Jun 2025</div>
       <div class="org">Rio Lindo Academy, Healdsburg, CA</div>
-      <p>Managed a 50+ student residence hall across two academic years, overseeing safety procedures, daily logistics, conflict resolution, and resident–administration coordination.</p>
+      <p>Managed a 50+ student residence hall across two academic years, handling safety procedures, daily logistics, and resident-administration coordination.</p>
     </div>
   </div>
 </section>
@@ -674,7 +671,7 @@ for _ in range(1000):
 </footer>
 
 <script type="module" src="assets/js/drawing.js?v=4"></script>
-<script type="module" src="assets/js/charts.js?v=4"></script>
+<script type="module" src="assets/js/charts.js?v=5"></script>
 <script type="module" src="assets/js/sequence.js?v=7"></script>
 </body>
 </html>
