@@ -1,0 +1,26 @@
+# Publish only what the page uses. Everything else in this folder (notes, CAD, source data,
+# render tools, the old page) stays local.
+/*
+!/.gitignore
+!/.nojekyll
+!/index.html
+!/styles.css
+!/contour_data.json
+!/assets/
+/assets/*
+!/assets/js/
+!/assets/fsae/
+!/assets/rc01/
+!/assets/clementine/
+!/assets/antweight/
+/assets/antweight/*
+!/assets/antweight/explode/
+!/assets/antweight/robot.jpg
+!/assets/cfd/
+/assets/cfd/*
+!/assets/cfd/images/
+/assets/cfd/images/*
+!/assets/cfd/images/06_iter1_mach.png
+!/assets/cfd/images/08_iter2_mach.png
+!/assets/cfd/images/13_iter3_mach.png
+.DS_Store

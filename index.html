@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Andres Ramirez — Mechanical Engineering</title>
+<meta name="description" content="Mechanical engineering portfolio of Andres Ramirez (UC Riverside): regeneratively cooled rocket nozzle, MuJoCo FSAE vehicle simulator, embedded hardware, and combat robotics." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css?v=8" />
+</head>
+<body>
+
+<nav class="topbar">
+  <div class="wide topbar-inner">
+    <a href="#top" class="mark">A. Ramirez</a>
+    <div class="topbar-links">
+      <a href="#rc01">RC-01</a>
+      <a href="#clementine">Clementine</a>
+      <a href="#fsae-sim">FSAE Sim</a>
+      <a href="#antweight">Antweight</a>
+      <a href="mailto:arami662@ucr.edu" class="cta">Email</a>
+    </div>
+  </div>
+</nav>
+
+<!-- =================================================================
+     HERO
+     ================================================================= -->
+<header class="hero" id="top">
+  <div class="wide hero-inner">
+    <div class="hero-text">
+      <div class="hero-kicker">Mechanical Engineering · UC Riverside, Class of 2029 · CSWA</div>
+      <h1>Andres Ramirez</h1>
+      <p class="lede">
+        I design the nozzle and regenerative cooling system for the Highlander Space Program's Clementine engine,
+        built the vehicle dynamics simulator for UCR FSAE Autonomous, and develop custom electromechanical hardware.
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="mailto:arami662@ucr.edu">arami662@ucr.edu</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/andres-ramirez-tapia/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+      </div>
+      <div class="hero-note">Seeking a Summer 2027 mechanical engineering internship or co-op.</div>
+    </div>
+    <figure class="hero-drawing">
+      <div id="nozzle-drawing" class="sheet" aria-label="Engineering drawing of the Clementine nozzle half-section with dimensions"></div>
+      <figcaption>Clementine regeneratively cooled nozzle, Rev B contour from RPA (dimensions in mm).</figcaption>
+    </figure>
+  </div>
+</header>
+
+<!-- =================================================================
+     PROJECT INDEX
+     ================================================================= -->
+<section class="index wide" aria-label="Projects">
+  <a class="card" href="#rc01">
+    <div class="thumb"><img src="assets/rc01/exploded.jpg" alt="" loading="lazy" /></div>
+    <div class="card-body">
+      <span class="card-num">01</span>
+      <h3>RC-01 Controller Bridge</h3>
+      <p>Gamepad to ExpressLRS bridge. Firmware, 4-layer PCB, enclosure.</p>
+      <span class="status partial">Firmware validated · Rev B</span>
+    </div>
+  </a>
+  <a class="card" href="#clementine">
+    <div class="thumb thumb-grid"><img src="assets/clementine/frames/f_105.webp" alt="" loading="lazy" /></div>
+    <div class="card-body">
+      <span class="card-num">02</span>
+      <h3>Clementine Nozzle &amp; Cooling</h3>
+      <p>15.8 kN LOX/ethanol regen nozzle inside a 6 in envelope.</p>
+      <span class="status paper">Design &amp; CFD complete</span>
+    </div>
+  </a>
+  <a class="card" href="#fsae-sim">
+    <div class="thumb"><video src="assets/fsae/drive-card.mp4" poster="assets/fsae/drive-card-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video></div>
+    <div class="card-body">
+      <span class="card-num">03</span>
+      <h3>FSAE Vehicle Simulator</h3>
+      <p>MuJoCo vehicle model with Pacejka MF5.2 tire dynamics.</p>
+      <span class="status built">Validated · active</span>
+    </div>
+  </a>
+  <a class="card" href="#camera-mount">
+    <div class="thumb thumb-psd"><img src="assets/fsae/camera-vibration-psd.png" alt="" loading="lazy" /></div>
+    <div class="card-body">
+      <span class="card-num">04</span>
+      <h3>Stereo Camera Mount</h3>
+      <p>Elastomer isolation sized from simulated vehicle PSDs.</p>
+      <span class="status paper">Analysis &amp; CAD complete</span>
+    </div>
+  </a>
+  <a class="card" href="#antweight">
+    <div class="thumb thumb-grid"><img src="assets/antweight/explode/f_119.webp" alt="" loading="lazy" /></div>
+    <div class="card-body">
+      <span class="card-num">05</span>
+      <h3>Antweight Combat Robot</h3>
+      <p>1 lb PETG+ drum spinner, CAD to competition.</p>
+      <span class="status built">Built · 3 matches</span>
+    </div>
+  </a>
+</section>
+
+<!-- =================================================================
+     1. RC-01
+     ================================================================= -->
+<section class="project" id="rc01">
+  <div class="wide proj-head">
+    <div class="proj-num">01</div>
+    <div class="proj-title">
+      <h2>RC-01: Gamepad-to-ExpressLRS bridge</h2>
+      <p>Controls robots with a PS5 or Xbox gamepad over a low-latency 2.4 GHz RC link instead of short-range Bluetooth.</p>
+    </div>
+    <table class="title-block">
+      <tr><th>Role</th><td>Solo hardware &amp; firmware</td></tr>
+      <tr><th>Date</th><td>Nov 2026</td></tr>
+      <tr><th>Tools</th><td>ESP32, KiCad, Blender, Python</td></tr>
+      <tr><th>Status</th><td><span class="status partial">Firmware validated · Rev B PCB</span></td></tr>
+    </table>
+  </div>
+  <div class="wide stats">
+    <div><b>16</b><span>RC channels via custom stick mixing</span></div>
+    <div><b>400<small> kbaud</small></b><span>CRSF link to ExpressLRS transmitter</span></div>
+    <div><b>4-layer</b><span>Rev B PCB · 1.97 A LiPo charging</span></div>
+    <div><b>15</b><span>Automated host-side firmware tests</span></div>
+  </div>
+  <div class="wide split">
+    <div class="split-text">
+      <p>
+        RC-01 pairs with a PS5 or Xbox controller over Bluetooth, applies configurable stick mixing across 16 channels,
+        and streams 400 kbaud CRSF to an ExpressLRS transmitter. An onboard 3.5 in display, rotary encoder, and three
+        buttons allow field edits to mix ratios, deadzone, expo, rates, and trim, while a USB JSON / MCP interface
+        exposes the same profiles for scripted tuning.
+      </p>
+<pre><code>PS5 / Xbox gamepad
+  │ Bluetooth
+  ▼
+ESP32-WROVER-E    stick profiles → 16 channels
+  │               3.5 in display, encoder, 3 buttons
+  │               USB JSON / MCP interface
+  │ CRSF, 400 kbaud
+  ▼
+ELRS transmitter ── 2.4 GHz ──▶ robot</code></pre>
+      <p>
+        Firmware is verified on an ESP32-WROVER-E bench rig alongside 15 host-side unit tests covering mixing math,
+        CRSF packet framing, output power-cap enforcement, and the JSON configuration API. For the Rev B four-layer
+        board, I paired KiCad ERC with a custom Python netlist checker (catching shorts, merged rails, and driver
+        contention) and hand-calculated the regulator loops and soft-power latch.
+      </p>
+      <p>
+        Rev B upgrades the backlight to a constant-current driver, raises the BQ25895 input current limit from 1.37 A
+        to 1.97 A, and integrates a 103AT battery thermistor on J2 for reliable charge-fault protection.
+      </p>
+    </div>
+    <figure class="split-fig">
+      <img src="assets/rc01/exploded.jpg" alt="Exploded render of the RC-01 enclosure: top shell with screen window and buttons, screen, green PCB on standoffs, bottom tray" loading="lazy" />
+      <figcaption><b>Fig. 1.</b> Exploded enclosure assembly modeled and rendered in Blender.</figcaption>
+    </figure>
+  </div>
+  <div class="wide">
+    <figure>
+      <img src="assets/rc01/pcb-top.jpg" alt="Top render of the RC-01 rev B four-layer PCB" loading="lazy" class="pcb" />
+      <figcaption><b>Fig. 2.</b> Rev B four-layer main board, top side.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- =================================================================
+     2. CLEMENTINE
+     ================================================================= -->
+<section class="project" id="clementine">
+  <div class="wide proj-head">
+    <div class="proj-num">02</div>
+    <div class="proj-title">
+      <h2>Clementine: Regeneratively cooled nozzle</h2>
+      <p>A 15.8 kN LOX/ethanol 6061-T6 aluminum chamber and bell nozzle sized to stay 193 K below solidus inside a 152.4 mm envelope.</p>
+    </div>
+    <table class="title-block">
+      <tr><th>Team</th><td>Highlander Space Program</td></tr>
+      <tr><th>Date</th><td>Oct 2026</td></tr>
+      <tr><th>Tools</th><td>RPA, MATLAB, SolidWorks Flow Sim</td></tr>
+      <tr><th>Status</th><td><span class="status paper">Design &amp; CFD complete</span></td></tr>
+    </table>
+  </div>
+  <div class="wide stats">
+    <div><b>15.78<small> kN</small></b><span>Thrust at sea level</span></div>
+    <div><b>235.8<small> s</small></b><span>Specific impulse, sea level</span></div>
+    <div><b>662<small> K</small></b><span>Peak wall, 193 K under 855 K solidus</span></div>
+    <div><b>152.16<small> mm</small></b><span>Exit diameter in 152.4 mm envelope</span></div>
+  </div>
+
+  <div class="page">
+    <p>
+      Designed the chamber, supersonic bell nozzle, and regenerative cooling jacket for the Highlander Space Program's
+      pressure-fed Clementine vehicle. Hard constraints were LOX/ethanol propellants, 6061-T6 aluminum construction
+      (855 K solidus), and a 6 in (152.4 mm) outer-diameter envelope. With ~3,180 K combustion gas, the design balances
+      chamber pressure and specific impulse against wall thermal margin and feed-system pressure drop.
+    </p>
+
+    <table class="data">
+      <thead><tr><th>Final design (450 psi)</th><th class="num">Value</th></tr></thead>
+      <tbody>
+        <tr><td>Chamber pressure</td><td class="num">450 psi (3.10 MPa)</td></tr>
+        <tr><td>Thrust, sea level</td><td class="num">15.78 kN</td></tr>
+        <tr><td>Specific impulse, sea level / vacuum</td><td class="num">235.8 s / 271.1 s</td></tr>
+        <tr><td>Throat / exit diameter</td><td class="num">68.00 / 152.16 mm (ε 5.01)</td></tr>
+        <tr><td>Peak gas-side wall temperature</td><td class="num">662 K (193 K margin)</td></tr>
+        <tr><td>Coolant inlet / outlet pressure</td><td class="num">4.40 / 3.77 MPa</td></tr>
+        <tr><td>Film cooling</td><td class="num">5% of fuel (0.341 kg/s)</td></tr>
+        <tr><td>Total mass flow, O/F</td><td class="num">6.82 kg/s, 1.44</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="wide story" id="clem-story">
+    <div class="story-text">
+
+      <div class="stage-group" data-t0="0" data-t1="0.22">
+        <div class="stage-label"><i>1</i> of 4</div>
+        <h3>Shape: Contour &amp; MOC verification</h3>
+
+        <div class="entry">
+          <div class="when">RPA · Bell Contour</div>
+          <h4>Rao 80% parabolic bell sizing</h4>
+          <p>
+            Sized an 80% Rao parabolic bell using optimal wall angles (23° initial, 13° exit) rather than RPA's default
+            shallow entry angle, minimizing divergence loss while holding the exit within the 152.4 mm envelope.
+          </p>
+        </div>
+
+        <div class="entry">
+          <div class="when">MATLAB · Method of Characteristics</div>
+          <h4>Fixed an atmosphere bug in the team's MOC solver</h4>
+          <p>
+            Cross-checking the RPA contour against the club's <code>MOC.m</code> revealed an inverted altitude bound
+            that routed sea-level cases into the stratosphere model (~128 kPa ambient instead of 101.3 kPa):
+          </p>
+<pre><code><del class="fix">if (11000&gt;ALT) &amp;&amp; (ALT&lt;25000)</del>
+<ins class="fix">if (11000&lt;ALT) &amp;&amp; (ALT&lt;25000)</ins></code></pre>
+          <p>
+            Correcting the back-pressure model raised exit Mach from 2.63 to 2.75 and recovered 21% in exit area.
+          </p>
+
+          <div class="chart" id="chart-contour" aria-label="Nozzle wall radius versus distance from throat for three methods">
+            <div class="chart-title">Wall radius after the throat</div>
+            <div class="chart-legend">
+              <span><i class="sw" style="border-color:#2f5d9e"></i>RPA, 80% bell</span>
+              <span><i class="sw" style="border-color:#1f8a5c"></i>MOC.m, fixed</span>
+              <span><i class="sw dash" style="border-color:#c0392b"></i>MOC.m, original</span>
+            </div>
+          </div>
+          <figcaption style="margin-bottom:18px"><b>Fig. 4.</b> Divergent contour at 450 psi against the 76.2 mm radius limit.</figcaption>
+
+          <table class="data">
+            <thead><tr><th></th><th class="num">MOC, original</th><th class="num">MOC, fixed</th><th class="num">RPA</th></tr></thead>
+            <tbody>
+              <tr><td>Exit diameter</td><td class="num bug">123.0 mm</td><td class="num">138.7 mm</td><td class="num">152.16 mm</td></tr>
+              <tr><td>Area ratio</td><td class="num bug">3.27</td><td class="num">4.16</td><td class="num">5.01</td></tr>
+              <tr><td>Divergent length</td><td class="num bug">133.1 mm</td><td class="num">167.8 mm</td><td class="num">127.0 mm</td></tr>
+            </tbody>
+          </table>
+          <p>
+            The remaining 17% area-ratio offset between fixed <code>MOC.m</code> and RPA (4.16 vs. 5.01, consistent at
+            500 psi) reflects ideal constant-γ minimum-length MOC assumptions versus RPA's shifting-equilibrium flow
+            and 13°-exit truncated bell.
+          </p>
+        </div>
+      </div>
+
+      <div class="stage-group" data-t0="0.22" data-t1="0.5">
+        <div class="stage-label"><i>2</i> of 4</div>
+        <h3>Fit: Envelope &amp; pressure trade</h3>
+
+        <div class="entry">
+          <div class="when">Geometric Sizing</div>
+          <h4>Exit diameter governs the 6 in envelope</h4>
+          <p>
+            At sea-level expansion, higher chamber pressure increases optimal area ratio (ε = 3.77 to 5.01 across the
+            trade space) and pushes the exit outward. With thrust unconstrained, throat diameter was scaled alongside
+            chamber pressure to keep exit diameter strictly below 152.4 mm.
+          </p>
+        </div>
+
+        <div class="entry">
+          <div class="when">400–500 psi Trade</div>
+          <h4>500 psi exceeded envelope and jacket pressure limits</h4>
+          <p>
+            Benchmarked against collegiate liquid engines (250–500 psi), 500 psi reached 239.0 s Isp and 18.71 kN but
+            pushed exit diameter to 162.24 mm and dropped coolant outlet pressure to 3.14 MPa against the 3.45 MPa
+            chamber pressure.
+          </p>
+        </div>
+
+        <div class="entry">
+          <div class="when">Final Operating Point</div>
+          <h4>Converging on 450 psi</h4>
+          <p>
+            Scaling between the 400 and 500 psi points predicted a 68 mm throat, 4.4 MPa coolant inlet, and 235.6 s Isp;
+            RPA converged at 68.00 mm, 4.40 MPa, and 235.8 s. Feed pressure is budgeted from chamber pressure plus
+            jacket drop and ≥20% injector stiffness (4.27 MPa minimum; 4.40 MPa design point). Holding contraction ratio
+            at 3.8 keeps both the chamber outer diameter and 152.16 mm exit within the 152.4 mm envelope.
+          </p>
+        </div>
+      </div>
+
+      <div class="stage-group" data-t0="0.5" data-t1="0.74">
+        <div class="stage-label"><i>3</i> of 4</div>
+        <h3>Cooling: Keeping 6061-T6 under 855 K</h3>
+
+        <div class="entry">
+          <div class="when">Channel Sizing</div>
+          <h4>Throat circumference sets channel count</h4>
+          <p>
+            Channel geometry is bounded by coolant friction drop at low counts (8 channels drove ethanol to ~210 m/s)
+            and minimum manufacturable rib width around the throat circumference, placing the viable range at 200–250
+            channels (228 selected).
+          </p>
+        </div>
+
+        <div class="entry">
+          <div class="when">Thermal Resistance Split</div>
+          <h4>Coolant-side convection was the bottleneck</h4>
+          <p>
+            With 60 channels (2 × 2 mm at 6.1 MPa), throat temperature reached 1,030 K with a 580 K wall-to-coolant
+            drop versus only 98 K across the aluminum wall — showing heat rejection was convection-limited rather than
+            conduction-limited.
+          </p>
+        </div>
+
+        <div class="entry">
+          <div class="when">Film Cooling</div>
+          <h4>5% film cooling unlocked thermal and pressure margin</h4>
+          <p>
+            Without film cooling, elevated feed pressure was spent primarily suppressing ethanol boiling. Adding 5% fuel
+            film cooling (0.341 kg/s) dropped peak wall temperature to 592 K at 3.3 MPa inlet pressure, freeing margin
+            to raise chamber pressure to 450 psi while holding peak wall temperature at 662 K (193 K below solidus).
+          </p>
+
+          <div class="chart" id="chart-walltemp" aria-label="Peak wall temperature for each design iteration">
+            <div class="chart-title">Peak wall temperature across cooling iterations</div>
+          </div>
+          <figcaption style="margin-bottom:8px"><b>Fig. 5.</b> Peak gas-side wall temperature by configuration. Dashed line marks the 6061-T6 solidus (855 K).</figcaption>
+          <details class="table-view" id="walltemp-table"><summary>Show as a table</summary></details>
+        </div>
+      </div>
+
+      <div class="stage-group" data-t0="0.74" data-t1="1">
+        <div class="stage-label"><i>4</i> of 4</div>
+        <h3>Flow: Supersonic CFD verification</h3>
+
+        <div class="entry">
+          <div class="when">SolidWorks Flow Simulation</div>
+          <h4>Validating choking and throat discharge</h4>
+          <p>
+            Built an adiabatic supersonic CFD model of the internal contour and plume domain to independently verify
+            throat choking, shock-cell structure, and core mass flow against RPA's 1D predictions.
+          </p>
+        </div>
+
+        <div class="entry">
+          <div class="when">Custom Gas Model</div>
+          <h4>Frozen exhaust gas matches RPA within 0.3%</h4>
+          <p>
+            Air and nitrogen (γ ≈ 1.3–1.4) under-predict exhaust velocity by 10–15% in a nozzle sized for γ ≈ 1.2.
+            I defined a custom frozen exhaust gas (γ = 1.20, 22.09 g/mol) using throat-composition transport properties
+            from RPA, avoiding the γ ≈ 1.09 artifact produced by raw equilibrium Cp tables.
+          </p>
+          <p>
+            Simulated inlet mass flow reached <b>6.50 kg/s</b> against RPA's 6.48 kg/s core flow — a discharge
+            coefficient of ~0.97 relative to 6.68 kg/s ideal frozen flow.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="viewer-wrap" aria-label="Rendered nozzle sequence that follows the text">
+      <div class="viewer light" id="clem-viewer">
+        <canvas id="clem-canvas"></canvas>
+        <div class="viewer-tag">FIG. 3 · Clementine nozzle</div>
+        <div class="stage-pips" aria-hidden="true">
+          <span data-stage="0">Shape</span><span data-stage="1">Fit</span><span data-stage="2">Cooling</span><span data-stage="3">Flow</span>
+        </div>
+        <div class="legend" data-stage="0">
+          <div><i class="sw" style="border-color:#5991d1"></i>RPA, 80% bell</div>
+          <div><i class="sw" style="border-color:#40ad87"></i>MOC.m, fixed</div>
+          <div><i class="sw dash" style="border-color:#cf4f40"></i>MOC.m, original (bug)</div>
+        </div>
+        <div class="legend" data-stage="1">
+          <div><i class="sw dash" style="border-color:#5991d1"></i>152.4 mm envelope</div>
+          <div>Quarter cutaway showing wall section</div>
+        </div>
+        <div class="legend" data-stage="2">
+          <div>Gas-side wall temperature (450 psi final)</div>
+          <div class="bar"></div>
+          <div class="ticks"><span>400 K</span><span>540 K</span><span>680 K</span></div>
+        </div>
+        <div class="legend" data-stage="3">
+          <div>Plume shaded by Mach number from CFD cut plot (Fig. 6)</div>
+          <div class="bar"></div>
+          <div class="ticks"><span>low</span><span></span><span>high</span></div>
+        </div>
+        <div class="viewer-progress"><span id="clem-progress"></span></div>
+      </div>
+      <figcaption>
+        <span data-stage="0"><b>Fig. 3a.</b> RPA bell contour compared with original and corrected MATLAB MOC profiles.</span>
+        <span data-stage="1"><b>Fig. 3b.</b> Revolved 6061-T6 shell cutaway showing the exit fitting inside the 152.4 mm envelope.</span>
+        <span data-stage="2"><b>Fig. 3c.</b> RPA gas-side wall temperature profile at 5% film cooling; peak 662 K occurs just upstream of the throat.</span>
+        <span data-stage="3"><b>Fig. 3d.</b> Plume volume shader driven by the CFD Mach field to reproduce shock-cell placement.</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="page">
+    <h3>CFD progression</h3>
+    <p>
+      Simulated in a revolved plume domain (553 mm diameter × 1.9 m length) with 3.10 MPa, 3,180 K total inlet
+      conditions and 101.3 kPa ambient outlet pressure.
+    </p>
+  </div>
+  <div class="wide">
+    <div class="fig-row three">
+      <figure>
+        <img src="assets/cfd/images/06_iter1_mach.png" alt="Mach number cut plot, iteration 1: plume balloons outward" loading="lazy" />
+        <figcaption><b>Iteration 1.</b> Nitrogen, closed back wall. Confirms throat choking; closed wall induces ejector recirculation and plume expansion.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/cfd/images/08_iter2_mach.png" alt="Mach number cut plot, iteration 2: four shock cells" loading="lazy" />
+        <figcaption><b>Iteration 2.</b> Open ambient back ring. Resolves four clean shock cells and an over-expanded jet profile shaped by the 13° exit angle.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/cfd/images/13_iter3_mach.png" alt="Mach number cut plot, iteration 3: frozen exhaust gas" loading="lazy" />
+        <figcaption><b>Iteration 3.</b> Custom frozen exhaust gas. Core mass flow reaches 6.50 kg/s against RPA's 6.48 kg/s (0.3% delta).</figcaption>
+      </figure>
+    </div>
+    <figcaption style="margin-top:4px"><b>Fig. 6.</b> SolidWorks auto-scales color bars per run; compare shock geometry and jet structure across iterations.</figcaption>
+  </div>
+  <div class="page">
+    <div class="callout">
+      <h4>Modeling scope &amp; next validation steps</h4>
+      <ul>
+        <li><b>Mesh-independence study:</b> Transition from the initial 45k-cell exploratory mesh to a quarter-symmetry domain (~800k cells) with explicit mass-flow and exit-Mach convergence goals (&lt;1–2% sensitivity).</li>
+        <li><b>Two-species plume &amp; centerline extraction:</b> Model exhaust mixing into ambient air and extract axial Mach and static-pressure profiles for direct RPA correlation.</li>
+        <li><b>Subsystem integration:</b> Detail injector orifice sizing to match the budgeted pressure drop and evaluate ethanol-water dilution trade-offs for additional thermal margin.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- =================================================================
+     3. FSAE SIM
+     ================================================================= -->
+<section class="project" id="fsae-sim">
+  <div class="wide proj-head">
+    <div class="proj-num">03</div>
+    <div class="proj-title">
+      <h2>FSAE vehicle simulator</h2>
+      <p>MuJoCo vehicle dynamics simulator enabling closed-loop autonomy testing ahead of track bring-up.</p>
+    </div>
+    <table class="title-block">
+      <tr><th>Team</th><td>UCR FSAE Autonomous</td></tr>
+      <tr><th>Date</th><td>2026</td></tr>
+      <tr><th>Tools</th><td>Python, MuJoCo, MF5.2</td></tr>
+      <tr><th>Status</th><td><span class="status built">Validated · active</span></td></tr>
+    </table>
+  </div>
+  <div class="wide stats">
+    <div><b>±3<small>%</small></b><span>Longitudinal accel match (0.67 vs. 0.69 g)</span></div>
+    <div><b>1.40<small> g</small></b><span>Peak lateral, 12 m/s ramp steer</span></div>
+    <div><b>95–97<small>%</small></b><span>Steady-state yaw rate vs. kinematic</span></div>
+    <div><b>4</b><span>Driverless events with timing &amp; cone penalties</span></div>
+  </div>
+  <div class="wide">
+    <figure class="lap-film">
+      <video src="assets/fsae/drive.mp4" poster="assets/fsae/drive-poster.jpg" autoplay muted loop playsinline preload="metadata"></video>
+      <figcaption><b>Fig. 7a.</b> One lap of trackdrive in the simulator, driven by me with a DualSense: 38.2 s from a standing start, 17 cones. drive.py recorded the inputs at every physics step and they were replayed through the same model, so every pose and every HUD value is from that drive. The HUD is drive.py's own, drawn by its code; Blender renders the scene, with a camera that matches drive.py's chase view. The blue line is the path driven. The car is the model's placeholder geometry.</figcaption>
+    </figure>
+  </div>
+  <div class="wide split">
+    <div class="split-text">
+      <p>
+        Built a full MuJoCo vehicle dynamics model: rigid chassis on four independent suspension corners, kingpin
+        steering geometry (KPI, caster, trail, scrub), rear motor through a limited-slip differential, four-wheel
+        brakes, aero drag and downforce, an IMU, and the headrest-mounted OAK-D stereo camera. Tire forces run on the
+        team's Pacejka MF5.2 fit with combined slip and relaxation-length transient dynamics.
+      </p>
+      <p>
+        Supports interactive keyboard or DualSense driving, while the headless core package has zero graphics
+        dependencies so the autonomy stack imports it directly:
+      </p>
+<pre><code>from fsae_mujoco import CarSimulation
+
+sim = CarSimulation()
+obs = sim.reset()
+for _ in range(1000):
+    obs = sim.step(steer=0.0, throttle=0.5, brake=0.0)</code></pre>
+      <table class="data">
+        <thead><tr><th>Validation check</th><th class="num">Result</th></tr></thead>
+        <tbody>
+          <tr><td>Straight-line acceleration vs. reference</td><td class="num">0.67 vs. 0.69 g</td></tr>
+          <tr><td>Peak lateral acceleration, 12 m/s ramp steer</td><td class="num">1.40 g</td></tr>
+          <tr><td>Steady cornering yaw rate vs. kinematic</td><td class="num">95–97%</td></tr>
+          <tr><td>Body roll in 2 Hz steering reversal</td><td class="num">&lt; 1.5°</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figure class="split-fig">
+      <img src="assets/fsae/trackdrive.png" alt="Top view of the trackdrive course: blue and yellow cones with a grey centerline" loading="lazy" />
+      <figcaption><b>Fig. 7b.</b> Trackdrive course in the simulator, with start gate at the red marker on the left.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- =================================================================
+     4. CAMERA MOUNT
+     ================================================================= -->
+<section class="project" id="camera-mount">
+  <div class="wide proj-head">
+    <div class="proj-num">04</div>
+    <div class="proj-title">
+      <h2>Isolation mount for the stereo camera</h2>
+      <p>Elastomer vibration isolation for the Luxonis OAK-D LR, sized from simulated vehicle PSDs.</p>
+    </div>
+    <table class="title-block">
+      <tr><th>Team</th><td>UCR FSAE Autonomous</td></tr>
+      <tr><th>Date</th><td>2026</td></tr>
+      <tr><th>Tools</th><td>SolidWorks, MuJoCo, Python</td></tr>
+      <tr><th>Status</th><td><span class="status paper">Analysis &amp; CAD complete</span></td></tr>
+    </table>
+  </div>
+  <div class="page">
+    <p>
+      Perception runs on a headrest-mounted Luxonis OAK-D LR (~415 g). High-frequency chassis and drivetrain vibration
+      degrades stereo depth accuracy, while an overly compliant mount introduces pitch error under braking.
+    </p>
+    <p>
+      Logged simulated camera accelerations and angular rates above 3 m/s to separate vehicle rigid-body motion
+      (&lt;7 Hz, which the camera must track) from higher-frequency drivetrain and motor-order harmonics to attenuate.
+      Angular RMS plateaus by ~10 Hz, setting the target natural frequency and driving selection of 3M/Aearo B-531-1
+      isolator grommets (ISODAMP C-1002, 54 Shore A).
+    </p>
+  </div>
+  <div class="wide">
+    <figure>
+      <img src="assets/fsae/camera-vibration-psd.png" alt="Four plots: camera linear acceleration and angular rate spectra with keep and cut bands, a pitch-rate spectrogram with motor orders, and cumulative rms by frequency" loading="lazy" />
+      <figcaption><b>Fig. 8.</b> Simulated camera vibration spectra above 3 m/s. Green bands pass vehicle body motion; red bands attenuate motor harmonics. Bottom right: cumulative angular RMS plateaus by 10 Hz. Scheduled for on-car IMU correlation.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- =================================================================
+     5. ANTWEIGHT
+     ================================================================= -->
+<section class="project" id="antweight">
+  <div class="wide proj-head">
+    <div class="proj-num">05</div>
+    <div class="proj-title">
+      <h2>Antweight combat robot</h2>
+      <p>A 1 lb tank-drive drum spinner designed in SolidWorks and 3D-printed in PETG+.</p>
+    </div>
+    <table class="title-block">
+      <tr><th>Class</th><td>Antweight, 1 lb</td></tr>
+      <tr><th>Tools</th><td>SolidWorks, PETG+, Blender</td></tr>
+      <tr><th>Weight</th><td>452.1 g / 453.6 g limit</td></tr>
+      <tr><th>Status</th><td><span class="status built">Built · 3 matches</span></td></tr>
+    </table>
+  </div>
+  <div class="wide stats">
+    <div><b>452.1<small> g</small></b><span>Competition weigh-in mass</span></div>
+    <div><b>1.5<small> g</small></b><span>Margin under the 1 lb limit</span></div>
+    <div><b>&lt; 1<small> s</small></b><span>Weapon drum spin-up</span></div>
+    <div><b>3</b><span>Matches completed, fully operational</span></div>
+  </div>
+
+  <div class="wide story" id="bot-story">
+    <div class="story-text">
+      <div class="stage-group" data-t0="0" data-t1="0.05">
+        <div class="stage-label"><i>1</i> of 5</div>
+        <h3>All-printed chassis, 1.5 g under limit</h3>
+        <p>
+          Chassis, drum, inner shell, and top plate are 3D-printed in PETG+. Packaging the battery, drive motors,
+          weapon outrunner, and fasteners into the 453.6 g antweight limit came in at 452.1 g at weigh-in. Scroll to
+          explode the assembly.
+        </p>
+      </div>
+      <div class="stage-group" data-t0="0.05" data-t1="0.28">
+        <div class="stage-label"><i>2</i> of 5</div>
+        <h3>Positive-engagement weapon lock</h3>
+        <p>
+          A printed safety bar locks the drum against the front rails during pit handling and arena loading, embossed
+          with "REMOVE BEFORE FIGHT" and fitted with a top pull handle for quick removal.
+        </p>
+      </div>
+      <div class="stage-group" data-t0="0.28" data-t1="0.5">
+        <div class="stage-label"><i>3</i> of 5</div>
+        <h3>Isolated inner electronics bay</h3>
+        <p>
+          Beneath the 2 mm vented top plate, a nested inner shell houses the battery and electronics inside the outer
+          chassis rails, decoupling impact loads from the boards. An integrated corner post keys into the roof notch
+          for positive alignment.
+        </p>
+      </div>
+      <div class="stage-group" data-t0="0.5" data-t1="0.73">
+        <div class="stage-label"><i>4</i> of 5</div>
+        <h3>Hub-mounted drum drive</h3>
+        <p>
+          The drum spins on a steel shaft spanning the chassis rails, driven directly by an outrunner recessed inside
+          one end. Packaging the motor inside the drum shields it from impacts, concentrates rotational inertia at the
+          outer radius, and delivers sub-second spin-up.
+        </p>
+      </div>
+      <div class="stage-group" data-t0="0.73" data-t1="1">
+        <div class="stage-label"><i>5</i> of 5</div>
+        <h3>Serviceable drive &amp; fasteners</h3>
+        <p>
+          Printed wheel hubs run triple O-ring treads for high grip and rapid pit swaps between matches. All structural
+          fasteners thread into brass heat-set inserts to prevent pull-out under shock loads.
+        </p>
+      </div>
+    </div>
+
+    <figure class="viewer-wrap">
+      <div class="viewer light" id="bot-viewer">
+        <canvas id="bot-canvas"></canvas>
+        <div class="viewer-tag">FIG. 9 · Exploded assembly</div>
+        <div class="viewer-progress"><span id="bot-progress"></span></div>
+      </div>
+      <figcaption><b>Fig. 9.</b> CAD assembly rendered in Blender. Part colors distinguish sub-assemblies; the competition build is black PETG+.</figcaption>
+    </figure>
+  </div>
+
+  <div class="page">
+    <figure>
+      <img src="assets/antweight/robot.jpg" alt="Built antweight robot with top plate removed showing black printed chassis, drum with orange outrunner motor, wiring, and wheels" loading="lazy" />
+      <figcaption><b>Fig. 10.</b> Built robot with top plate removed, showing the drum-mounted orange outrunner, internal wiring, and perimeter brass heat-set inserts.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- =================================================================
+     WORK + FOOTER
+     ================================================================= -->
+<section class="project" id="experience">
+  <div class="wide proj-head slim">
+    <div class="proj-num">—</div>
+    <div class="proj-title"><h2>Experience</h2></div>
+  </div>
+  <div class="page">
+    <div class="exp">
+      <h4>Manufacturing Assistant</h4>
+      <div class="dates">Jun – Sep 2026</div>
+      <div class="org">Alloy Products Distribution, San Clemente, CA</div>
+      <p>Assembled pressure-rated gas fittings to spec and executed pressure and leak acceptance testing prior to shipment. Cross-trained in industrial finishing and introductory 5-axis CNC machining.</p>
+    </div>
+    <div class="exp">
+      <h4>Resident Advisor</h4>
+      <div class="dates">Sep 2023 – Jun 2025</div>
+      <div class="org">Rio Lindo Academy, Healdsburg, CA</div>
+      <p>Managed a 50+ student residence hall across two academic years, overseeing safety procedures, daily logistics, conflict resolution, and resident–administration coordination.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wide footer-inner">
+    <div>
+      <div class="footer-name">Andres Ramirez</div>
+      <div>Mechanical Engineering, UC Riverside · Riverside, CA</div>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:arami662@ucr.edu">arami662@ucr.edu</a>
+      <a href="https://www.linkedin.com/in/andres-ramirez-tapia/" target="_blank" rel="noreferrer">LinkedIn ↗</a>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="assets/js/drawing.js?v=4"></script>
+<script type="module" src="assets/js/charts.js?v=4"></script>
+<script type="module" src="assets/js/sequence.js?v=7"></script>
+</body>
+</html>
